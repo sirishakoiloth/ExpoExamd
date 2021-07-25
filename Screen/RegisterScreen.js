@@ -116,7 +116,19 @@ const RegisterScreen = (props) => {
         "acceptAgreement": true,
         "captcha": "string"})
     })
-      .then((response) => response.json())
+      .then((response) => {
+        let responseJSON = response.json()
+        setLoading(false);
+        console.log(responseJSON);
+        if (response.status === 200){
+          
+          if (responseJSON.code === 500) console.log(responseJSON.message);
+          
+          console.log("YES");
+        }
+        else console.log("NO");
+      })
+      /*.then((response) => response.json())
       .then((responseJson) => {
         //Hide Loader
         setLoading(false);
@@ -130,7 +142,7 @@ const RegisterScreen = (props) => {
         } else {
           setErrortext(responseJson.msg);
         }
-      })
+      })*/
       .catch((error) => {
         //Hide Loader
         setLoading(false);
