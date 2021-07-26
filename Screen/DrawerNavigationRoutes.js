@@ -15,6 +15,7 @@ import NavigationDrawerHeader from './Components/NavigationDrawerHeader';
 import LoginScreen from '../Screen/LoginScreen';
 import RegisterScreen from '../Screen/RegisterScreen';
 import ForgotPassword from '../Screen/ForgotPassword'
+import ForgotUsername from './ForgotUsername';
 
 
 

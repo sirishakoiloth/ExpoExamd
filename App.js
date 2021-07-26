@@ -14,6 +14,7 @@ import SplashScreen from './Screen/SplashScreen';
 import LoginScreen from './Screen/LoginScreen';
 import RegisterScreen from './Screen/RegisterScreen';
 import ForgotPassword from './Screen/ForgotPassword';
+import ForgotUsername from './Screen/ForgotUsername';
 import DrawerNavigationRoutes from './Screen/DrawerNavigationRoutes';
 
 
@@ -42,11 +43,16 @@ const Auth = () => {
           },
         }}
       />
-<Stack.Screen
-        name="ForgotPassword"
-        component={ForgotPassword}
-        options={{headerShown: false}}
-      />
+    <Stack.Screen
+            name="ForgotPassword"
+            component={ForgotPassword}
+            options={{headerShown: false}}
+          />
+      <Stack.Screen
+            name="ForgotUsername"
+            component={ForgotUsername}
+            options={{headerShown: false}}
+          />
     </Stack.Navigator>
   );
 };

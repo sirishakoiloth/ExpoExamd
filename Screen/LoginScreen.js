@@ -163,9 +163,14 @@ const LoginScreen = ({navigation}) => {
             </Text>
             <Text
               style={styles.registerTextStyle}
+              onPress={() => navigation.navigate('ForgotUsername')}>
+              Forgot Username? 
+            </Text>
+            <Text
+              style={styles.registerTextStyle}
               onPress={() => navigation.navigate('ForgotPassword')}>
               Forgot Password? 
-              </Text>
+            </Text>
           </KeyboardAvoidingView>
         </View>
       </ScrollView>
