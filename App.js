@@ -37,6 +37,7 @@ const Auth = () => {
           headerStyle: {
             backgroundColor: '#307ecc', //Set Header color
           },
+          headerBackTitle: "Back",
           headerTintColor: '#fff', //Set Header text color
           headerTitleStyle: {
             fontWeight: 'bold', //Set Header text style
@@ -46,7 +47,17 @@ const Auth = () => {
     <Stack.Screen
             name="ForgotPassword"
             component={ForgotPassword}
-            options={{headerShown: false}}
+            options={{
+              title: 'Forgot Password',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
           />
       <Stack.Screen
             name="ForgotUsername"
