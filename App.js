@@ -51,7 +51,16 @@ const Auth = () => {
       <Stack.Screen
             name="ForgotUsername"
             component={ForgotUsername}
-            options={{headerShown: false}}
+            options={{
+              title: 'Forgot Username',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
           />
     </Stack.Navigator>
   );
