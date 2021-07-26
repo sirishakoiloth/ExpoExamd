@@ -57,7 +57,14 @@ const ForgotUsername = (props) => {
             if (responseJSON["code"] === 200){
                 Alert.alert(
                     "Success!",
-                    "Please check your email to recover your username."
+                    "Please check your email to recover your username.",
+                    [
+                        {
+                            text: "OK",
+                            onPress: () => props.navigation.navigate('LoginScreen'),
+                            style: "default",
+                        }
+                    ]
                 );
             }
             else Alert.alert("Email does not exist in our system!");
