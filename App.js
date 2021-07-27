@@ -16,6 +16,7 @@ import RegisterScreen from './Screen/RegisterScreen';
 import ForgotPassword from './Screen/ForgotPassword';
 import ForgotUsername from './Screen/ForgotUsername';
 import DrawerNavigationRoutes from './Screen/DrawerNavigationRoutes';
+import SystemCheckScreen from './Screen/SystemCheckScreen';
 
 
 const Stack = createStackNavigator();
@@ -44,6 +45,7 @@ const Auth = () => {
           },
         }}
       />
+      
     <Stack.Screen
             name="ForgotPassword"
             component={ForgotPassword}
@@ -67,6 +69,22 @@ const Auth = () => {
               headerStyle: {
                 backgroundColor: '#307ecc', //Set Header color
               },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
+          />
+      <Stack.Screen
+            name="SystemCheckScreen"
+            component={SystemCheckScreen}
+            options={{
+              title: 'System Check',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
               headerTintColor: '#fff', //Set Header text color
               headerTitleStyle: {
                 fontWeight: 'bold', //Set Header text style
@@ -74,6 +92,7 @@ const Auth = () => {
             }}
           />
     </Stack.Navigator>
+    
   );
 };
 

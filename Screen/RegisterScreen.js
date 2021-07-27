@@ -177,6 +177,11 @@ const RegisterScreen = (props) => {
       </View>
     );
   }
+
+  const handleTestPress = () => {
+    props.navigation.navigate('SystemCheckScreen');
+  };
+
   return (
     <View
     style={{flex: 1, 
@@ -340,6 +345,11 @@ const RegisterScreen = (props) => {
             onPress={handleSubmitButton}>
             <Text style={styles.buttonTextStyle}>REGISTER</Text>
           </TouchableOpacity>
+          <TouchableOpacity
+              activeOpacity={0.5}
+              onPress={handleTestPress}>
+              <Text>System Check Screen Test</Text>
+            </TouchableOpacity>
         </KeyboardAvoidingView>
       </ScrollView>
     </View>
