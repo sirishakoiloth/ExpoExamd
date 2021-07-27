@@ -10,7 +10,7 @@ const SystemCheckScreen = (props) => {
     const [loading, setLoading] = useState(false);
 
     const handleSubmitPress = () => {
-
+        
     }
 
     return (
@@ -30,12 +30,6 @@ const SystemCheckScreen = (props) => {
                             activeOpacity={0.5}
                             onPress={handleSubmitPress}>
                             <Text style={styles.buttonTextStyle}>SYSTEM CHECK</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            style={styles.buttonStyle}
-                            activeOpacity={0.5}
-                            onPress={handleSubmitPress}>
-                            <Text style={styles.buttonTextStyle}>RETRY</Text>
                         </TouchableOpacity>
                     </KeyboardAvoidingView>
                 </View>
