@@ -1,6 +1,4 @@
 import React, { useState, createRef } from 'react'
-import Permissions from 'react-native-permissions'
-import { RNCamera } from 'react-native-camera'
 import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -12,7 +10,7 @@ const SystemCheckScreen = (props) => {
     const [loading, setLoading] = useState(false);
 
     const handleSubmitPress = () => {
-
+        
     }
 
     return (

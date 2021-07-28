@@ -17,6 +17,7 @@ import ForgotPassword from './Screen/ForgotPassword';
 import ForgotUsername from './Screen/ForgotUsername';
 import DrawerNavigationRoutes from './Screen/DrawerNavigationRoutes';
 import SystemCheckScreen from './Screen/SystemCheckScreen';
+import PrivacyPolicyScreen from './Screen/PrivacyPolicyScreen';
 
 
 const Stack = createStackNavigator();
@@ -81,6 +82,21 @@ const Auth = () => {
             component={SystemCheckScreen}
             options={{
               title: 'System Check',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
+          />
+      <Stack.Screen
+            name="PrivacyPolicyScreen"
+            component={PrivacyPolicyScreen}
+            options={{
+              title: 'Privacy Policy',
               headerStyle: {
                 backgroundColor: '#307ecc', //Set Header color
               },

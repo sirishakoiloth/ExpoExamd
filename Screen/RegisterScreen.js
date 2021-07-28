@@ -178,9 +178,16 @@ const RegisterScreen = (props) => {
     );
   }
 
+  /* TEST */
   const handleTestPress = () => {
     props.navigation.navigate('SystemCheckScreen');
   };
+
+  const handlePrivacyPress = () => {
+    props.navigation.navigate('PrivacyPolicyScreen');
+  };
+
+  /* TEST */
 
   return (
     <View
@@ -346,10 +353,17 @@ const RegisterScreen = (props) => {
             <Text style={styles.buttonTextStyle}>REGISTER</Text>
           </TouchableOpacity>
           <TouchableOpacity
+              style={styles.buttonStyle}
               activeOpacity={0.5}
               onPress={handleTestPress}>
-              <Text>System Check Screen Test</Text>
+              <Text style={styles.buttonTextStyle}>System Check Screen Test</Text>
             </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.buttonStyle}
+            activeOpacity={0.5}
+            onPress={handlePrivacyPress}>
+            <Text style={styles.buttonTextStyle}>Privacy Policy Screen Test</Text>
+          </TouchableOpacity>
         </KeyboardAvoidingView>
       </ScrollView>
     </View>
