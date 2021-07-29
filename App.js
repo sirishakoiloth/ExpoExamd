@@ -18,6 +18,8 @@ import ForgotUsername from './Screen/ForgotUsername';
 import DrawerNavigationRoutes from './Screen/DrawerNavigationRoutes';
 import SystemCheckScreen from './Screen/SystemCheckScreen';
 import PrivacyPolicyScreen from './Screen/PrivacyPolicyScreen';
+import ExamRulesScreen from './Screen/ExamRulesScreen';
+import ExamAuthScreen from './Screen/ExamAuthScreen';
 
 
 const Stack = createStackNavigator();
@@ -107,6 +109,36 @@ const Auth = () => {
               },
             }}
           />
+      <Stack.Screen
+            name="ExamRulesScreen"
+            component={ExamRulesScreen}
+            options={{
+              title: 'Exam Rules',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
+          />
+      <Stack.Screen
+            name="ExamAuthScreen"
+            component={ExamAuthScreen}
+            options={{
+              title: 'Exam Auth',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
+          />    
     </Stack.Navigator>
     
   );

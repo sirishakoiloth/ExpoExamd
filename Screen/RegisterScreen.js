@@ -187,6 +187,14 @@ const RegisterScreen = (props) => {
     props.navigation.navigate('PrivacyPolicyScreen');
   };
 
+  const handleExamRulesPress = () => {
+    props.navigation.navigate('ExamRulesScreen');
+  };
+
+  const handleExamAuthPress = () => {
+    props.navigation.navigate('ExamAuthScreen');
+  };
+
   /* TEST */
 
   return (
@@ -363,6 +371,18 @@ const RegisterScreen = (props) => {
             activeOpacity={0.5}
             onPress={handlePrivacyPress}>
             <Text style={styles.buttonTextStyle}>Privacy Policy Screen Test</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.buttonStyle}
+            activeOpacity={0.5}
+            onPress={handleExamRulesPress}>
+            <Text style={styles.buttonTextStyle}>Exam Rules Screen Test</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.buttonStyle}
+            activeOpacity={0.5}
+            onPress={handleExamAuthPress}>
+            <Text style={styles.buttonTextStyle}>Exam Rules Auth Test</Text>
           </TouchableOpacity>
         </KeyboardAvoidingView>
       </ScrollView>
