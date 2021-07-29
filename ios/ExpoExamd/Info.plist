@@ -5,7 +5,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
   	<string>YOUR TEXT</string>
 	<key>NSMicrophoneUsageDescription</key>
-  	<string>YOUR TEXT</string>
+  	<string>Please allow use of microphone</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Please allow use of camera</string>
 
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>

@@ -1,4 +1,5 @@
 import React, { useState, createRef } from 'react'
+// import RecordScreen from 'react-native-record-screen'
 import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -9,7 +10,17 @@ const ExamAuthScreen = (props) => {
 
     const [loading, setLoading] = useState(false);
 
-    const handleSubmitPress = () => {
+    const handleSubmitPress = async () => {
+        /*RecordScreen.clean();
+
+        RecordScreen.startRecording({ mic: false}).catch((error) => console.error(error));
+        const res = await RecordScreen.stopRecording().catch((error) =>
+            console.warn(error)
+        );
+        if (res) {
+            const url = res.result.outputURL;
+            console.log(url);
+        }*/
 
     };
 
