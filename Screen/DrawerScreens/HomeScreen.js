@@ -11,7 +11,7 @@ const HomeScreen = (props) => {
         <View
           style={{
             flex: 1,
-            alignItems: 'center',
+            alignItems: 'center', 
             justifyContent: 'center',
           }}>
           <Text
