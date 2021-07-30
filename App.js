@@ -20,6 +20,7 @@ import SystemCheckScreen from './Screen/SystemCheckScreen';
 import PrivacyPolicyScreen from './Screen/PrivacyPolicyScreen';
 import ExamRulesScreen from './Screen/ExamRulesScreen';
 import ExamAuthScreen from './Screen/ExamAuthScreen';
+import LicenseAuthScreen from './Screen/LicenseAuthScreen';
 
 
 const Stack = createStackNavigator();
@@ -129,6 +130,21 @@ const Auth = () => {
             component={ExamAuthScreen}
             options={{
               title: 'Exam Auth',
+              headerStyle: {
+                backgroundColor: '#307ecc', //Set Header color
+              },
+              headerBackTitle: "Back",
+              headerTintColor: '#fff', //Set Header text color
+              headerTitleStyle: {
+                fontWeight: 'bold', //Set Header text style
+              },
+            }}
+          />
+      <Stack.Screen
+            name="LicenseAuthScreen"
+            component={LicenseAuthScreen}
+            options={{
+              title: 'License Auth',
               headerStyle: {
                 backgroundColor: '#307ecc', //Set Header color
               },

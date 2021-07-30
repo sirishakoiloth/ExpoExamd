@@ -2,6 +2,7 @@ import React, { useState, createRef, useRef, useEffect } from 'react'
 import { AppState, StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
 import * as ScreenCapture from 'expo-screen-capture'
 import * as MediaLibrary from 'expo-media-library'
+import { Camera } from 'expo-camera'
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
@@ -11,6 +12,15 @@ const ExamAuthScreen = (props) => {
 
     const appState = useRef(AppState.currentState);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
+
+    let idVerified;
+    if (props.route.params === undefined || props.route.params === null){
+        idVerified = false;
+    } else {
+        idVerified = props.route.params.idVerified;
+    }
+    console.log(idVerified);
+
 
     useEffect(() => {
         AppState.addEventListener("change", _handleAppStateChange);
@@ -36,7 +46,7 @@ const ExamAuthScreen = (props) => {
     });
 
     const handleSubmitPress = async () => {
-
+        props.navigation.navigate('LicenseAuthScreen');
     };
 
     return (
@@ -52,15 +62,7 @@ const ExamAuthScreen = (props) => {
                 <View>
                     <KeyboardAvoidingView enabled>
                         <View style={{alignItems: 'center'}}>
-                            <Image
-                                source={require('../Image/aboutreact.png')}
-                                style={{
-                                    width: '75%',
-                                    height: 200,
-                                    resizeMode: 'contain',
-                                    margin: -30,
-                                }}
-                            />
+                            
                             <Text>Current state is: {appStateVisible}</Text>
                         </View>
                         <TouchableOpacity
