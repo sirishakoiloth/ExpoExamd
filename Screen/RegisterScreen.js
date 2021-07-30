@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
   Text,
-  Image,
+  Image, 
   KeyboardAvoidingView,
   Keyboard,
   TouchableOpacity,
