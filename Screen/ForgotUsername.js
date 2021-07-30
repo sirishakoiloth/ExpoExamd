@@ -29,7 +29,7 @@ const ForgotUsername = (props) => {
             let encodedValue = encodeURIComponent(dataToSend[key]);
             formBody.push(encodedKey + '=' + encodedValue);
         }
-        formBody = formBody.join('&');
+        formBody = formBody.join('&'); 
 
         if (!validateEmail(userEmail)){
             alert('Please enter a valid email!');
