@@ -1,6 +1,7 @@
-import React, { useState, createRef } from 'react'
-// import RecordScreen from 'react-native-record-screen'
-import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
+import React, { useState, createRef, useRef, useEffect } from 'react'
+import { AppState, StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
+import * as ScreenCapture from 'expo-screen-capture'
+import * as MediaLibrary from 'expo-media-library'
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
@@ -8,19 +9,33 @@ import Loader from './Components/Loader'
 
 const ExamAuthScreen = (props) => {
 
+    const appState = useRef(AppState.currentState);
+    const [appStateVisible, setAppStateVisible] = useState(appState.current);
+
+    useEffect(() => {
+        AppState.addEventListener("change", _handleAppStateChange);
+
+        return () => {
+            AppState.removeEventListener("change", _handleAppStateChange);
+        };
+    }, []);
+
+    const _handleAppStateChange = (nextAppState) => {
+        if (appState.current.match(/inactive|background/) && nextAppState === 'active'){
+            alert("App has come to the foreground");
+        }
+        appState.current = nextAppState;
+        setAppStateVisible(appState.current);
+        console.log("AppState", appState.current);
+    };
+
     const [loading, setLoading] = useState(false);
 
-    const handleSubmitPress = async () => {
-        /*RecordScreen.clean();
+    let screenshotSubscription = ScreenCapture.addScreenshotListener(() => {
+        alert("Don't take a screenshot while you are taking a test!");
+    });
 
-        RecordScreen.startRecording({ mic: false}).catch((error) => console.error(error));
-        const res = await RecordScreen.stopRecording().catch((error) =>
-            console.warn(error)
-        );
-        if (res) {
-            const url = res.result.outputURL;
-            console.log(url);
-        }*/
+    const handleSubmitPress = async () => {
 
     };
 
@@ -46,6 +61,7 @@ const ExamAuthScreen = (props) => {
                                     margin: -30,
                                 }}
                             />
+                            <Text>Current state is: {appStateVisible}</Text>
                         </View>
                         <TouchableOpacity
                             style={styles.buttonStyle}
