@@ -13,7 +13,7 @@
     "@react-navigation/native": "^5.9.4",
     "@react-navigation/stack": "^5.14.5",
     "expo": "^42.0.3",
-    "expo-camera": "^11.2.2",
+    "expo-camera": "~11.2.2",
     "expo-media-library": "^12.1.2",
     "expo-screen-capture": "^3.2.0",
     "expo-splash-screen": "~0.11.2",
@@ -28,7 +28,12 @@
     "react-native-safe-area-context": "^3.2.0",
     "react-native-screens": "~3.4.0",
     "react-native-unimodules": "~0.14.5",
-    "react-native-web": "~0.13.12"
+    "react-native-web": "~0.13.12",
+    "expo-permissions": "~12.1.1",
+    "expo-notifications": "~0.12.3",
+    "expo-location": "~12.1.2",
+    "expo-av": "~9.2.3",
+    "expo-calendar": "~9.2.2"
   },
   "devDependencies": {
     "@babel/core": "^7.9.0"

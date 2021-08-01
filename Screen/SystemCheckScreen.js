@@ -1,19 +1,56 @@
 import React, { useState, createRef } from 'react'
 import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
 
+import * as Location from 'expo-location'
+import * as Camera from 'expo-camera'
+import { Audio } from 'expo-av'
+
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import Loader from './Components/Loader'
 
+async function checkSystemPermissions(){
+    checkLocationPermission();
+    checkCameraPermission();
+    checkVoicePermission();
+}
+
+async function checkLocationPermission(){
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted'){
+        alert('Permission to access location was denied')
+    } else {
+        alert('Permission to access location was granted')
+    }
+}
+
+async function checkCameraPermission(){
+    let { status } = await Camera.requestPermissionsAsync();
+    if (status !== 'granted'){
+        alert('Permission to access camera was denied')
+    } else {
+        alert('Permission to access camera was granted')
+    }
+}
+
+async function checkVoicePermission(){
+    let { status } = await Audio.requestPermissionsAsync();
+    if (status !== 'granted'){
+        alert('Permission to access voice was denied')
+    } else {
+        alert('Permission to access voice was granted')
+    }
+}
+
 const SystemCheckScreen = (props) => {
 
     const [loading, setLoading] = useState(false);
-
-    const handleSubmitPress = () => {
-        
-        
-        console.log("TEST")
-    }
+    const [location, setLocation] = useState(null);
+    
+    // Permission Constants
+    const[locPerm, setLocPerm] = useState(false);
+    const[camPerm, setCamPerm] = useState(false);
+    const[voiPerm, setVoiPerm] = useState(false);
 
     return (
         <View style={styles.mainBody}>
@@ -30,7 +67,7 @@ const SystemCheckScreen = (props) => {
                         <TouchableOpacity
                             style={styles.buttonStyle}
                             activeOpacity={0.5}
-                            onPress={handleSubmitPress}>
+                            onPress={checkSystemPermissions}>
                             <Text style={styles.buttonTextStyle}>SYSTEM CHECK</Text>
                         </TouchableOpacity>
                     </KeyboardAvoidingView>
