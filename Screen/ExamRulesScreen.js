@@ -10,7 +10,7 @@ const ExamRulesScreen = (props) => {
     const [loading, setLoading] = useState(false);
 
     const handleSubmitPress = () => {
-
+        props.navigation.navigate('ExamAuthScreen');
     };
 
     return (

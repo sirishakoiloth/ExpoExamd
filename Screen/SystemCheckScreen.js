@@ -1,4 +1,4 @@
-import React, { useState, createRef } from 'react'
+import React, { useState, createRef, useEffect } from 'react'
 import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
 
 import * as Location from 'expo-location'
@@ -9,38 +9,45 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import Loader from './Components/Loader'
 
-async function checkSystemPermissions(){
-    checkLocationPermission();
-    checkCameraPermission();
-    checkVoicePermission();
-}
+let lp = false;
+let cp = false;
+let vp = false;
 
-async function checkLocationPermission(){
+/*async function checkLocationPermission(){
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== 'granted'){
-        alert('Permission to access location was denied')
+        alert("loc denied");
+        lp = true;
     } else {
-        alert('Permission to access location was granted')
+        alert("loc granted");
+        Location.requestForegroundPermissionsAsync();
+        lp = false;
     }
 }
 
 async function checkCameraPermission(){
     let { status } = await Camera.requestPermissionsAsync();
     if (status !== 'granted'){
-        alert('Permission to access camera was denied')
+        alert("cam denied");
+        cp = true;
     } else {
-        alert('Permission to access camera was granted')
+        alert("cam granted");
+        Camera.requestPermissionsAsync();
+        cp = false;
     }
 }
 
 async function checkVoicePermission(){
     let { status } = await Audio.requestPermissionsAsync();
     if (status !== 'granted'){
-        alert('Permission to access voice was denied')
+        alert("voice denied");
+        vp = true;
     } else {
-        alert('Permission to access voice was granted')
+        alert("voice granted");
+        Audio.requestPermissionsAsync();
+        vp = false;
     }
-}
+}*/
 
 const SystemCheckScreen = (props) => {
 
@@ -51,6 +58,89 @@ const SystemCheckScreen = (props) => {
     const[locPerm, setLocPerm] = useState(false);
     const[camPerm, setCamPerm] = useState(false);
     const[voiPerm, setVoiPerm] = useState(false);
+    
+    const TIME_MS = 1000;
+
+    // check for permissions
+    useEffect(() => {
+        (async() => {
+            let { status } = await Location.requestForegroundPermissionsAsync();
+            if ( status !== 'granted'){
+                //alert("Location access was denied. Please allow access in settings");
+                setLocPerm(false);
+                return;
+            } else {
+                setLocPerm(true);
+            }
+
+            let location = await Location.getCurrentPositionAsync({});
+            setLocation(location);
+        })();
+    }, []);
+
+    useEffect(() => {
+        (async() => {
+            let { status } = await Camera.requestPermissionsAsync();
+            if ( status !== 'granted'){
+                //alert("Camera access was denied. Please allow access in settings");
+                setCamPerm(false);
+                return;
+            } else{
+                setCamPerm(true);
+            }
+        })();
+    }, []);
+
+    useEffect(() => {
+        (async() => {
+            let { status } = await Audio.requestPermissionsAsync();
+            if ( status !== 'granted'){
+                //alert("Audio access was denied. Please allow access in settings");
+                setVoiPerm(false);
+                return;
+            } else {
+                setVoiPerm(true);
+            }
+        })();
+    }, []);
+
+    const checkSystemPermissions = () => {
+
+        let description = "";
+
+        if (locPerm && camPerm && voiPerm){
+            description = "You have allowed access to all of the required permissions. You may now click next to continue your exam.";
+        } else {
+            description = "You must allow access to ";
+            if (!locPerm && camPerm && voiPerm) description += "location";
+            if (locPerm && !camPerm && voiPerm) description += "camera";
+            if (locPerm && camPerm && !voiPerm) description += "voice";
+            if (!locPerm && !camPerm && voiPerm) description += "location and camera";
+            if (locPerm && !camPerm && !voiPerm) description += "camera and voice";
+            if (!locPerm && camPerm && !voiPerm) description += "location and voice";
+            if (!locPerm && !camPerm && !voiPerm) description += "location, camera, and voice";
+
+            description += " to continue. Please do so in settings.";
+        }
+
+        Alert.alert(
+            "System Check",
+            description
+        );
+    };
+
+
+    // REMOVE THE EXCLAMATION POINT
+    const toPrivacyPolicy = () => {
+        if (locPerm && camPerm && voiPerm){
+            props.navigation.navigate('PrivacyPolicyScreen');
+        } else {
+            Alert.alert(
+                "Cannot Continue",
+                "You have not allowed all permissions! Please continue the system check to continue."
+            );
+        }
+    };
 
     return (
         <View style={styles.mainBody}>
@@ -69,6 +159,12 @@ const SystemCheckScreen = (props) => {
                             activeOpacity={0.5}
                             onPress={checkSystemPermissions}>
                             <Text style={styles.buttonTextStyle}>SYSTEM CHECK</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.buttonStyle}
+                            activeOpacity={0.5}
+                            onPress={toPrivacyPolicy}>
+                            <Text style={styles.buttonTextStyle}>NEXT</Text>
                         </TouchableOpacity>
                     </KeyboardAvoidingView>
                 </View>
@@ -93,6 +189,12 @@ const styles = StyleSheet.create({
         marginLeft: 35,
         marginRight: 35,
         margin: 10,
+    },
+    deniedText: {
+
+    },
+    acceptedText: {
+
     },
     buttonStyle: {
         backgroundColor: '#7DE24E',

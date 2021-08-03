@@ -1,5 +1,6 @@
 import React, { useState, createRef } from 'react'
 import { StyleSheet, TextInput, Text, View, ScrollView, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Alert } from 'react-native'
+import { CheckBox } from 'react-native-elements'
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
@@ -8,9 +9,14 @@ import Loader from './Components/Loader'
 const PrivacyPolicyScreen = (props) => {
 
     const [loading, setLoading] = useState(false);
+    const [isSelected, setSelection] = useState(false);
 
     const handleSubmitPress = () => {
-
+        if (!isSelected){
+            alert("Must accept the privacy policy");
+            return;
+        }
+        props.navigation.navigate('ExamRulesScreen');
     };
 
     return (
@@ -35,12 +41,19 @@ const PrivacyPolicyScreen = (props) => {
                                     margin: -30,
                                 }}
                             />
+                            <View style={styles.checkboxContainer}>
+                                <CheckBox
+                                    title='Accept Privacy Policy'
+                                    checked={isSelected}
+                                    onPress={() => setSelection(!isSelected)}
+                                />
+                            </View>
                         </View>
                         <TouchableOpacity
                             style={styles.buttonStyle}
                             activeOpacity={0.5}
                             onPress={handleSubmitPress}>
-                            <Text style={styles.buttonTextStyle}>ACCEPT</Text>
+                            <Text style={styles.buttonTextStyle}>NEXT</Text>
                         </TouchableOpacity>
                     </KeyboardAvoidingView>
                 </View>
@@ -107,5 +120,9 @@ const styles = StyleSheet.create({
         color: 'red',
         textAlign: 'center',
         fontSize: 14,
+    },
+    checkboxContainer: {
+        flexDirection: "row",
+        marginBottom: 20,
     },
 });

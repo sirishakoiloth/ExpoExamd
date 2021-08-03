@@ -69,7 +69,7 @@ const ExamAuthScreen = (props) => {
                             style={styles.buttonStyle}
                             activeOpacity={0.5}
                             onPress={handleSubmitPress}>
-                            <Text style={styles.buttonTextStyle}>ACCEPT</Text>
+                            <Text style={styles.buttonTextStyle}>Driver's License Check</Text>
                         </TouchableOpacity>
                     </KeyboardAvoidingView>
                 </View>
